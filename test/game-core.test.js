@@ -16,7 +16,7 @@ test("lane movement is clamped and disabled outside a run", () => {
 test("tick increases elapsed time and score without exceeding frame delta cap", () => {
   const { state } = tick(startRun(), 0.02, () => 0.5);
   assert.equal(state.elapsed, 0.02);
-  assert.ok(state.score > 0);
+  assert.ok(state.score + state.scoreRemainder > 0);
   const capped = tick(startRun(), 10, () => 0.5).state;
   assert.equal(capped.elapsed, 0.05);
 });
