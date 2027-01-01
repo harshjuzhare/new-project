@@ -4,7 +4,7 @@ export const PLAYER_Y_RATIO = 0.82;
 
 export function createState() {
   return { status: "ready", lane: 1, score: 0, best: 0, shields: MAX_SHIELDS,
-    elapsed: 0, speed: 360, spawnIn: 0.45, objects: [], hits: 0, collected: 0 };
+    elapsed: 0, speed: 360, spawnIn: 0.45, objects: [], hits: 0, collected: 0, scoreRemainder: 0 };
 }
 export function moveLane(state, direction) {
   if (state.status !== "playing" || ![-1, 1].includes(direction)) return state;
@@ -30,7 +30,7 @@ export function tick(state, deltaSeconds, random = Math.random) {
     objects.push(spawnObject(random));
     spawnIn = Math.max(0.43, 1.02 - elapsed * 0.009) * (0.8 + random() * 0.35);
   }
-  let score = state.score + Math.floor(dt * (10 + speed / 70));
+  const scoreProgress = (state.scoreRemainder || 0) + dt * (10 + speed / 70);\n  let score = state.score + Math.floor(scoreProgress);\n  const scoreRemainder = scoreProgress - Math.floor(scoreProgress);
   let shields = state.shields, hits = state.hits, collected = state.collected;
   const events = [];
   const kept = [];
@@ -45,7 +45,7 @@ export function tick(state, deltaSeconds, random = Math.random) {
       if (shields <= 0) {
         const finalScore = Math.max(0, score);
         const next = { ...state, status: "over", score: finalScore, best: Math.max(state.best, finalScore),
-          shields: 0, hits, collected, elapsed, speed, spawnIn, objects: [] };
+          shields: 0, hits, collected, elapsed, speed, spawnIn, objects: [], scoreRemainder };
         events.push({ type: "gameover", score: finalScore });
         return { state: next, events };
       }
@@ -53,5 +53,5 @@ export function tick(state, deltaSeconds, random = Math.random) {
     }
     if (object.y <= 950) kept.push(object);
   }
-  return { state: { ...state, score, shields, hits, collected, elapsed, speed, spawnIn, objects: kept }, events };
+  return { state: { ...state, score, shields, hits, collected, elapsed, speed, spawnIn, objects: kept, scoreRemainder }, events };
 }
