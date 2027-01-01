@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#090d1c;--panel:#11182b;--cyan:#6cf4ed;--pink:#ff5e9c;--muted:#8993ad}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 15%,#172443 0%,var(--bg) 55%);color:#f5f7ff;font-family:'Space Grotesk',system-ui,sans-serif}
+body{min-height:100svh;display:flex;justify-content:center;padding:18px 14px env(safe-area-inset-bottom)}
+button{font:inherit}
+.shell{width:min(100%,520px);display:flex;flex-direction:column;gap:14px}
+.topbar{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.brand{color:#f5f7ff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:2.2px;display:flex;align-items:center;gap:8px}
+.brand span:last-child{color:var(--cyan)}
+.brand-mark{font-size:23px;color:var(--cyan);text-shadow:0 0 16px #6cf4ed88}
+.icon-btn{border:1px solid #ffffff1c;border-radius:30px;background:#ffffff08;color:#dce4ff;padding:7px 12px;font-size:13px;cursor:pointer}
+.icon-btn span{font:10px 'DM Mono',monospace;color:var(--cyan);margin-left:5px}
+.game-card{background:linear-gradient(145deg,#131d34eF,#0c1326f5);border:1px solid #8ca5ff22;border-radius:22px;padding:14px;box-shadow:0 22px 80px #0008,inset 0 1px #ffffff0c}
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr;padding:2px 5px 13px}
+.hud div{display:flex;flex-direction:column;gap:3px}
+.hud small{font:9px 'DM Mono',monospace;letter-spacing:1.8px;color:var(--muted)}
+.hud strong{font:600 21px 'DM Mono',monospace;letter-spacing:1px}
+.hud-center{text-align:center;align-items:center}.hud-center strong{color:var(--cyan)}
+.hud-right{text-align:right;align-items:flex-end}.hud-right strong{font-size:15px;color:var(--pink);letter-spacing:3px}
+.stage-wrap{position:relative;overflow:hidden;border-radius:13px;background:#080d1b;line-height:0;touch-action:pan-y}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;touch-action:pan-y}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:linear-gradient(180deg,#091020b8,#091020eF 70%);line-height:1.4}
+.overlay.hidden{display:none}
+.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:3px;color:var(--cyan);margin-bottom:13px}
+.logo-title{font-size:clamp(47px,13vw,76px);font-weight:700;line-height:.82;letter-spacing:-4px;text-shadow:0 0 35px #6cf4ed33}
+.logo-title span{color:var(--cyan)}
+.intro{max-width:270px;color:#aab4cd;font-size:13px;line-height:1.6;margin:22px 0}
+.howto{display:flex;align-items:center;gap:13px;color:#d9e2f9;font:10px 'DM Mono',monospace;letter-spacing:1.4px;margin-bottom:20px}
+.howto span{font-size:18px;color:var(--cyan)}
+.primary-btn{border:0;border-radius:8px;background:var(--cyan);color:#07131b;font-weight:700;font-size:12px;letter-spacing:1.8px;padding:14px 25px;min-width:180px;cursor:pointer;box-shadow:0 0 28px #6cf4ed38;transition:transform .15s,filter .15s}
+.primary-btn:active{transform:scale(.97);filter:brightness(.9)}
+.primary-btn b{font-size:17px;margin-left:10px}
+.micro{font:9px 'DM Mono',monospace;color:#77839e;margin:15px 0 0}
+.pause-badge{position:absolute;top:12px;right:12px;background:#111a2de8;border:1px solid #ffffff22;border-radius:5px;padding:7px 10px;font:10px 'DM Mono',monospace;letter-spacing:2px}
+.bottom-hud{display:flex;justify-content:space-between;padding:12px 3px 2px;color:#9ba7c2;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.bottom-hud span{display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}.cyan{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}.pink{background:var(--pink);box-shadow:0 0 9px var(--pink)}
+.footer{display:flex;justify-content:space-between;padding:0 4px;color:#66718d;font:8px 'DM Mono',monospace;letter-spacing:1px}
+@media(max-height:760px){body{padding-top:8px}.shell{gap:8px}.game-card{padding:10px}.hud{padding-bottom:8px}.hud strong{font-size:17px}.bottom-hud{padding-top:8px}}
+@media(min-width:600px){body{align-items:center}.shell{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
