@@ -1,0 +1,13 @@
+{
+  "name": "Lumen Loop",
+  "short_name": "Lumen Loop",
+  "description": "A fast, one-thumb neon arcade game.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d1c",
+  "theme_color": "#090d1c",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
