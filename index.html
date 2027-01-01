@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d1c">
   <meta name="description" content="Lumen Loop — a fast, one-thumb neon arcade game. Switch lanes, collect sparks, beat your best run.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Lumen Loop — Neon Run</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -16,7 +18,6 @@
       <a class="brand" href="./" aria-label="Lumen Loop home"><span class="brand-mark">◈</span> LUMEN<span>LOOP</span></a>
       <button id="soundToggle" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫ <span>ON</span></button>
     </header>
-
     <section class="game-card" aria-label="Lumen Loop game">
       <div class="hud">
         <div><small>SCORE</small><strong id="score">0000</strong></div>
@@ -24,10 +25,9 @@
         <div class="hud-right"><small>SHIELDS</small><strong id="shields">◆◆</strong></div>
       </div>
       <div class="stage-wrap">
-        <canvas id="game" width="720" height="900" aria-label="Game area. Use left and right arrows or tap the left and right sides to change lanes."></canvas>
+        <canvas id="game" width="720" height="900" aria-label="Game area. Tap left or right to switch lanes."></canvas>
         <div id="overlay" class="overlay">
-          <div class="eyebrow">A ONE-THUMB ARCADE</div>
-          <div class="logo-title">LUMEN<br><span>LOOP</span></div>
+          <div class="eyebrow">A ONE-THUMB ARCADE</div><div class="logo-title">LUMEN<br><span>LOOP</span></div>
           <p class="intro">The signal is fading. Keep moving, collect light, and don't hit the glitches.</p>
           <div class="howto"><span>←</span> SWITCH LANES <span>→</span></div>
           <button id="startBtn" class="primary-btn">START RUN <b>↗</b></button>
@@ -35,17 +35,10 @@
         </div>
         <div id="pauseBadge" class="pause-badge" hidden>PAUSED</div>
       </div>
-      <div class="bottom-hud">
-        <span><i class="dot cyan"></i> COLLECT SPARKS</span>
-        <span><i class="dot pink"></i> DODGE GLITCHES</span>
-      </div>
+      <div class="bottom-hud"><span><i class="dot cyan"></i> COLLECT SPARKS</span><span><i class="dot pink"></i> DODGE GLITCHES</span></div>
     </section>
-
-    <footer class="footer">
-      <span>BUILT FOR THE FLOW STATE</span>
-      <span id="runMessage">YOUR NEXT RUN STARTS HERE</span>
-    </footer>
+    <footer class="footer"><span>BUILT FOR THE FLOW STATE</span><span id="runMessage">YOUR NEXT RUN STARTS HERE</span></footer>
   </main>
-  <script src="game.js" defer></script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
