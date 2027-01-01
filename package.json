@@ -1,0 +1,12 @@
+{
+  "name": "lumen-loop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A mobile-first neon arcade game",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check game.js && node --check game-core.js"
+  },
+  "engines": { "node": ">=20" }
+}
