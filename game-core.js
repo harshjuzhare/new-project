@@ -30,7 +30,9 @@ export function tick(state, deltaSeconds, random = Math.random) {
     objects.push(spawnObject(random));
     spawnIn = Math.max(0.43, 1.02 - elapsed * 0.009) * (0.8 + random() * 0.35);
   }
-  const scoreProgress = (state.scoreRemainder || 0) + dt * (10 + speed / 70);\n  let score = state.score + Math.floor(scoreProgress);\n  const scoreRemainder = scoreProgress - Math.floor(scoreProgress);
+  const scoreProgress = (state.scoreRemainder || 0) + dt * (10 + speed / 70);
+  let score = state.score + Math.floor(scoreProgress);
+  const scoreRemainder = scoreProgress - Math.floor(scoreProgress);
   let shields = state.shields, hits = state.hits, collected = state.collected;
   const events = [];
   const kept = [];
